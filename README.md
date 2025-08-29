@@ -1,50 +1,63 @@
-# Django Voice Recorder - FFmpeg Fix
+# Django Voice Recorder
 
-## Problem
-The Django voice recorder application was showing the error: "FFmpeg not found. Install FFmpeg and ensure it is on PATH."
+## Main point:
+This application can record and convert your voice into Vietnamese text.
 
-## Solution
-The FFmpeg dependency has been resolved by:
+## Features:
+- Voice recording directly from your browser.
+- Automatic conversion of recorded audio into Vietnamese text using speech-to-text technology.
+- Simple and intuitive user interface for easy audio recording and text extraction.
 
-1. **Installing imageio-ffmpeg**: This package provides a static FFmpeg binary that works across platforms
-2. **Adding FFmpeg binary**: Copied the FFmpeg executable to `myproject/ffmpeg/bin/ffmpeg`
-3. **PATH configuration**: Django settings automatically add the local FFmpeg directory to PATH
+## Demo
 
-## Setup Instructions
+Below is a demo image from the `Demo` folder:
 
-1. Install required dependencies:
-   ```bash
+![Demo Screenshot](Demo/demo_img.png)
+
+## Getting Started
+
+### Prerequisites
+- Python 3.x
+- Django framework
+- Required Python packages (specified in `requirements.txt` if available)
+
+### Installation
+1. Clone this repository:
+   ```
+   git clone https://github.com/lehau007/InternProgress.git
+   ```
+2. Navigate to the `Final` directory:
+   ```
+   cd InternProgress/Final
+   ```
+3. (Optional) Create and activate a virtual environment:
+   ```
+   python -m venv venv
+   source venv/bin/activate  # On Windows use 'venv\\Scripts\\activate'
+   ```
+4. Install dependencies:
+   ```
    pip install -r requirements.txt
    ```
 
-2. Set up FFmpeg binary:
-   ```bash
-   cd myproject
-   mkdir -p ffmpeg/bin
-   python3 -c "import imageio_ffmpeg; import shutil; shutil.copy2(imageio_ffmpeg.get_ffmpeg_exe(), 'ffmpeg/bin/ffmpeg')"
+### Usage
+1. Start the Django development server:
    ```
-
-3. Run the Django development server:
-   ```bash
    python manage.py runserver
    ```
+2. Open your browser and go to `http://localhost:8000`.
+3. Use the web interface to record your voice and receive Vietnamese text transcription.
 
-4. The voice transcription feature should now work without FFmpeg errors.
+## Folder Structure
+- `Final/`: Contains the Django app for the voice recorder and converter.
+- `Demo/`: Contains demo images such as `demo_img.png`.
+- Other supporting files and scripts for deployment and development.
 
-## What was Fixed
+## License
+Apache 2.0.
 
-- **myproject/ffmpeg/bin/ffmpeg**: Added static FFmpeg binary (7.0.2)
-- **requirements.txt**: Added necessary dependencies
-- **Django settings**: Already configured to use local FFmpeg installation
+## Author
+- [lehau007](https://github.com/lehau007)
 
-## Verification
-
-Run the test script to verify the fix:
-```bash
-python3 test_ffmpeg_fix.py
-```
-
-The application should now successfully:
-- Detect FFmpeg in PATH
-- Process audio files for transcription
-- Work without "FFmpeg not found" errors
+## Repository
+- [InternProgress](https://github.com/lehau007/InternProgress)
